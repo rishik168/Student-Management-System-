@@ -1,0 +1,6 @@
+-- Optional sample courses. Run after the application creates the courses table,
+-- or paste these statements into MySQL Workbench after the first app startup.
+-- INSERT INTO courses (name, department, course_code) VALUES
+-- ('Database Management Systems', 'Information Technology', 'IT301'),
+-- ('Java Programming', 'Information Technology', 'IT302'),
+-- ('Data Structures', 'Computer Science', 'CS201');

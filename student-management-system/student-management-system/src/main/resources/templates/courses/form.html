@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${pageTitle} + ' | StudentHub'">Course form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div>
+<main class="container narrow"><a class="back-link" th:href="@{/courses}">← Back to courses</a>
+<section class="panel form-panel"><p class="eyebrow">COURSE CATALOGUE</p><h1 th:text="${pageTitle}">Add Course</h1>
+<div th:if="${formError}" class="alert error" th:text="${formError}"></div>
+<form method="post" th:action="@{/courses/save}" th:object="${course}"><input type="hidden" th:field="*{id}">
+<label class="field">Course name<input type="text" th:field="*{name}" placeholder="e.g. Database Management Systems"><small class="field-error" th:errors="*{name}"></small></label>
+<label class="field">Course code<input type="text" th:field="*{courseCode}" placeholder="e.g. IT301"></label>
+<label class="field">Department<input type="text" th:field="*{department}" placeholder="e.g. Information Technology"><small class="field-error" th:errors="*{department}"></small></label>
+<div class="form-actions"><a class="btn btn-light" th:href="@{/courses}">Cancel</a><button class="btn btn-primary" type="submit">Save course</button></div>
+</form></section></main><script th:src="@{/js/app.js}"></script></body></html>

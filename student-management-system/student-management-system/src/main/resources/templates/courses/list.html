@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Courses | StudentHub</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div>
+<main class="container">
+  <div class="page-heading"><div><p class="eyebrow">ACADEMICS</p><h1>Courses</h1><p class="muted">Create and maintain the course catalogue.</p></div><a class="btn btn-primary" th:href="@{/courses/new}">+ Add course</a></div>
+  <div th:if="${success}" class="alert success" th:text="${success}"></div><div th:if="${error}" class="alert error" th:text="${error}"></div>
+  <section class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Course name</th><th>Course code</th><th>Department</th><th>Actions</th></tr></thead>
+    <tbody><tr th:each="c : ${courses}"><td th:text="${c.id}">1</td><td class="name-cell" th:text="${c.name}">Course</td><td th:text="${c.courseCode}">IT101</td><td th:text="${c.department}">IT</td>
+      <td class="actions"><a class="action-link" th:href="@{/courses/edit/{id}(id=${c.id})}">Edit</a><form class="inline-form" method="post" th:action="@{/courses/delete/{id}(id=${c.id})}" onsubmit="return confirmDelete('course')"><button class="action-link danger-link" type="submit">Delete</button></form></td>
+    </tr><tr th:if="${#lists.isEmpty(courses)}"><td colspan="5" class="empty">No courses added yet.</td></tr></tbody>
+  </table></div></section>
+</main><script th:src="@{/js/app.js}"></script></body></html>
